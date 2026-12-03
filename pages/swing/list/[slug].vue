@@ -291,7 +291,7 @@
                         <span class="text">이름</span>
                       </div>
                       <div class="text-area">
-                        <textarea v-model="editText" placeholder="댓글을 입력해 주세요."></textarea>
+                        <!-- 2026-12-02: 입력칸 이름(화면 읽기) --><textarea v-model="editText" placeholder="댓글을 입력해 주세요." aria-label="댓글을 입력해 주세요"></textarea>
                       </div>
                       <div class="attach-area">
                         <div class="btn-area">
@@ -375,7 +375,7 @@
                           <span class="text">이름</span>
                         </div>
                         <div class="text-area">
-                          <textarea v-model="replyText" placeholder="댓글을 입력해 주세요."></textarea>
+                          <!-- 2026-12-02: 입력칸 이름(화면 읽기) --><textarea v-model="replyText" placeholder="댓글을 입력해 주세요." aria-label="댓글을 입력해 주세요"></textarea>
                         </div>
                         <div class="attach-area">
                           <div class="btn-area">
@@ -394,7 +394,7 @@
                         <span class="text">nickname</span>
                       </div>
                       <div class="text-area">
-                        <textarea v-model="replyText" placeholder="답글을 입력해주세요."></textarea>
+                        <!-- 2026-12-02: 입력칸 이름(화면 읽기) --><textarea v-model="replyText" placeholder="답글을 입력해주세요." aria-label="답글을 입력해주세요"></textarea>
                       </div>
                       <div class="attach-area">
                         <div class="btn-area">
@@ -414,7 +414,7 @@
                   <span class="text">관리자 댓글</span>
                 </div>
                 <div class="text-area">
-                  <textarea v-model="commentText" placeholder="댓글을 입력해 주세요."></textarea>
+                  <!-- 2026-12-02: 입력칸 이름(화면 읽기) --><textarea v-model="commentText" placeholder="댓글을 입력해 주세요." aria-label="댓글을 입력해 주세요"></textarea>
                 </div>
                 <div class="attach-area"> 
                   <div class="btn-area">

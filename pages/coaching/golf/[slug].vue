@@ -198,7 +198,7 @@
                             </div>
                             <div class="table-body-col is-mob">
                               <span class="color u-date">{{
-                                common.dateformat(item__.regdate)
+                                common.localDate(item__.regdate)
                               }}</span>
                             </div>
                             <div class="table-body-col is-mob">
@@ -232,7 +232,7 @@
                               <dl class="list">
                                 <dt class="tit">날짜</dt>
                                 <dd class="cnt">
-                                  {{ common.dateformat(item__.regdate) }}
+                                  {{ common.localDate(item__.regdate) }}
                                 </dd>
                               </dl>
                               <dl class="list">
@@ -1498,7 +1498,7 @@
                       </div>
                       <div class="table-body-col is-mob">
                         <span class="color u-date">{{
-                          common.dateformat(item__.regdate)
+                          common.localDate(item__.regdate)
                         }}</span>
                       </div>
                       <div class="table-body-col is-mob">
@@ -1529,7 +1529,7 @@
                           <dt class="tit">날짜</dt>
                           <dd class="cnt">
                             <span class="color u-date">{{
-                              common.dateformat(item__.regdate)
+                              common.localDate(item__.regdate)
                             }}</span>
                           </dd>
                         </dl>
@@ -2770,6 +2770,7 @@
 </template>
 
 <script setup>
+// 2026-12-03: regdate(UTC 저장) 표시 4곳 common.dateformat → common.localDate(기기 시각, 이전: UTC 날짜 그대로라 오전 9시 전 기록이 전날로)
 import { createSideVideoSync } from "@/utils/videoSync";
 import { useRouter, useRoute } from "vue-router";
 import { useCoachingApi } from "~/api/coaching";

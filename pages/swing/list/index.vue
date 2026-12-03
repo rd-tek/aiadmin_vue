@@ -53,7 +53,8 @@
                       <span class="name">{{ item.nickname || '-' }}</span>
                     </span>
                     <span class="desc-list">
-                      <span class="date"><template v-for="(dtp, dti) in String(item.timezone_regdate || item.regdate || '-').split(' ')" :key="dti"><span class="u-date">{{ dtp }}</span>{{ ' ' }}</template></span>
+                      <!-- 2026-12-02: 날짜 형식 YYYY.MM.DD HH:mm(aiadmin2 11월 수정 이식, 이전: 서버 값 그대로 YYYY-MM-DD HH:mm:ss) -->
+                      <span class="date"><template v-for="(dtp, dti) in ((item.timezone_regdate || item.regdate) ? String(item.timezone_regdate || item.regdate).slice(0, 16).replace(/-/g, '.') : '-').split(' ')" :key="dti"><span class="u-date">{{ dtp }}</span>{{ ' ' }}</template></span>
                     </span>
                     <span class="desc-list">
                       <span class="location">{{ item.shopname || '-' }}</span>

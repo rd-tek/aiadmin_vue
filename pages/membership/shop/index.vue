@@ -89,7 +89,8 @@
                 </div>
                 <div class="table-body-col is-mob"><span class="u-tel">{{ item.phone || '-' }}</span></div>
                 <div class="table-body-col is-mob">
-                  <span class="color-grey"><template v-for="(dtp, dti) in String(item.regdate || '-').split(' ')" :key="dti"><span class="u-date">{{ dtp }}</span>{{ ' ' }}</template></span>
+                  <!-- 2026-12-02: 날짜 형식 YYYY.MM.DD HH:mm(aiadmin2 11월 수정 이식, 이전: 서버 값 그대로 YYYY-MM-DD HH:mm:ss) -->
+                  <span class="color-grey"><template v-for="(dtp, dti) in (item.regdate ? String(item.regdate).slice(0, 16).replace(/-/g, '.') : '-').split(' ')" :key="dti"><span class="u-date">{{ dtp }}</span>{{ ' ' }}</template></span>
                 </div>
                 <div class="table-body-col is-mob">
                   <span v-if="item.status === '1'" class="color-green">정상</span>
@@ -130,7 +131,8 @@
                   <dl class="list">
                     <dt class="tit">등록일</dt>
                     <dd class="cnt">
-                      <span class="color-grey"><template v-for="(dtp, dti) in String(item.regdate || '-').split(' ')" :key="dti"><span class="u-date">{{ dtp }}</span>{{ ' ' }}</template></span>
+                      <!-- 2026-12-02: 날짜 형식 YYYY.MM.DD HH:mm(aiadmin2 11월 수정 이식, 이전: 서버 값 그대로 YYYY-MM-DD HH:mm:ss) -->
+                      <span class="color-grey"><template v-for="(dtp, dti) in (item.regdate ? String(item.regdate).slice(0, 16).replace(/-/g, '.') : '-').split(' ')" :key="dti"><span class="u-date">{{ dtp }}</span>{{ ' ' }}</template></span>
                     </dd>
                   </dl>
                   <dl class="list">
